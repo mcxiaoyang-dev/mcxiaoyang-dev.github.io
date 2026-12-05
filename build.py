@@ -354,7 +354,10 @@ def repo_card(repo: dict, show_topics: bool = False) -> str:
     stars = repo.get("stargazers_count") or 0
     if stars:
         meta.append(f'<span class="repo-meta-item">★ {stars}</span>')
-    meta.append(f'<span class="repo-meta-item">更新于 {relative_date(repo.get("pushed_at"))}</span>')
+    if repo.get("name") == f"{USER_LOGIN}.github.io":
+        meta.append('<span class="repo-meta-item">本站源码</span>')
+    else:
+        meta.append(f'<span class="repo-meta-item">更新于 {relative_date(repo.get("pushed_at"))}</span>')
     if repo.get("fork"):
         meta.append('<span class="repo-meta-item">fork</span>')
 
