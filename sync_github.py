@@ -106,6 +106,18 @@ def main() -> None:
         except (OSError, ValueError):
             previous = {}
 
+    def comparable(repo_list: list) -> list:
+        """Ignore the site repo's own push times, or every sync triggers the next."""
+        site_repo = f"{USER}.github.io"
+        out = []
+        for repo in repo_list:
+            item = dict(repo)
+            if item.get("name") == site_repo:
+                item.pop("pushed_at", None)
+                item.pop("updated_at", None)
+            out.append(item)
+        return out
+
     avatar_same = False
     if avatar_path is not None:
         try:
@@ -115,7 +127,7 @@ def main() -> None:
 
     unchanged = (
         previous.get("user") == user_block
-        and previous.get("repos") == cleaned
+        and comparable(previous.get("repos") or []) == comparable(cleaned)
         and previous.get("avatar") == avatar_rel
         and avatar_same
     )
