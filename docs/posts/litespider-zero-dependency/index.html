@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么 LiteSpider 坚持零依赖 · mcxiaoyang</title>
+  <meta name="description" content="一个爬虫框架可以装一百个依赖，也可以一个都不装。说说我为什么选了后者，以及代价是什么。">
+  <meta name="author" content="mcxiaoyang">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mcxiaoyang-dev.github.io/posts/litespider-zero-dependency/">
+  <meta property="og:site_name" content="mcxiaoyang">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="为什么 LiteSpider 坚持零依赖 · mcxiaoyang">
+  <meta property="og:description" content="一个爬虫框架可以装一百个依赖，也可以一个都不装。说说我为什么选了后者，以及代价是什么。">
+  <meta property="og:url" content="https://mcxiaoyang-dev.github.io/posts/litespider-zero-dependency/">
+  <meta property="og:image" content="https://mcxiaoyang-dev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="为什么 LiteSpider 坚持零依赖 · mcxiaoyang">
+  <meta name="twitter:description" content="一个爬虫框架可以装一百个依赖，也可以一个都不装。说说我为什么选了后者，以及代价是什么。">
+  <meta name="twitter:image" content="https://mcxiaoyang-dev.github.io/assets/og.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="mcxiaoyang" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "为什么 LiteSpider 坚持零依赖",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "description": "一个爬虫框架可以装一百个依赖，也可以一个都不装。说说我为什么选了后者，以及代价是什么。",
+  "author": {
+    "@type": "Person",
+    "name": "mcxiaoyang",
+    "url": "https://mcxiaoyang-dev.github.io"
+  },
+  "mainEntityOfPage": "https://mcxiaoyang-dev.github.io/posts/litespider-zero-dependency/",
+  "image": "https://mcxiaoyang-dev.github.io/assets/og.png",
+  "inLanguage": "zh-CN"
+}
+</script>
+</head>
+<body class="post">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="mcxiaoyang 首页">
+        <img class="brand-avatar" src="/assets/avatar.png" alt="" width="30" height="30">
+        <span class="brand-name">mcxiaoyang</span>
+      </a>
+      <nav class="nav" aria-label="主站导航">
+        <a href="/" >文章</a>
+        <a href="/projects/" >仓库</a>
+        <a href="/archive/" >归档</a>
+        <a href="/about/" >关于</a>
+        <a class="nav-rss" href="/feed.xml">RSS</a>
+        <button class="theme-toggle" type="button" aria-label="切换深浅色" title="切换深浅色">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <main id="main" class="wrap">
+
+<article class="post">
+  <header class="post-header">
+    <a class="back" href="/">← 文章列表</a>
+    <p class="kicker">#Python · #爬虫 · #设计</p>
+    <h1>为什么 LiteSpider 坚持零依赖</h1>
+    <p class="post-meta">
+      <time datetime="2026-12-04">2026 年 12 月 4 日</time>
+      <span class="dot">·</span><span>约 2 分钟</span>
+      <span class="dot">·</span><span>mcxiaoyang</span>
+    </p>
+  </header>
+
+  <div class="prose">
+<p>写爬虫的人大概都背过这套依赖：<code>requests</code>、<code>lxml</code>、<code>parsel</code>、<code>cssselect</code>、<code>urllib3</code>……每个都很优秀，但叠在一起，安装体积、版本冲突、平台差异也跟着来了。</p>
+<p>LiteSpider 想试一条更难走的路：<strong>只用 Python 标准库</strong>。</p>
+<h2>标准库其实够用</h2>
+<ul>
+<li>HTTP：<code>http.client</code> / <code>urllib.request</code></li>
+<li>HTML 解析：<code>html.parser</code></li>
+<li>并发：<code>threading</code> + <code>queue</code></li>
+<li>数据落盘：<code>csv</code>、<code>json</code>、<code>sqlite3</code></li>
+<li>测试：<code>unittest</code></li>
+</ul>
+<p>真正缺的是 CSS 选择器。于是自己实现了一个够用的子集：标签、<code>.class</code>、<code>#id</code>、属性选择器、后代与子代组合，再做一点 <code>::text</code> / <code>::attr()</code> 的取值语法。复杂页面会不够用，但大多数结构化页面刚好够。</p>
+<pre><code class="language-python">from litespider import CrawlerProcess, Spider
+
+
+class Quotes(Spider):
+    name = &quot;quotes&quot;
+    start_urls = [&quot;https://quotes.toscrape.com/&quot;]
+
+    def parse(self, response):
+        for quote in response.css(&quot;div.quote&quot;):
+            yield {
+                &quot;text&quot;: quote.css(&quot;span.text::text&quot;).get(),
+                &quot;author&quot;: quote.css(&quot;small.author::text&quot;).get(),
+            }</code></pre>
+<h2>那 JS 渲染怎么办</h2>
+<p>不把 Node 塞进核心。<code>litespider.contrib.nodejs_bridge</code> 是一个可选模块：只有需要处理 JS 挑战时，才需要本机有 Node。核心依旧是纯标准库，装不装 Node 都能跑。</p>
+<h2>代价</h2>
+<p>零依赖不是免费的：</p>
+<ol>
+<li>边界情况要自己处理，比如 gzip、字符集、重定向、Cookie</li>
+<li>没有 <code>lxml</code> 的速度，大页面解析会慢一些</li>
+<li>选择器语法只覆盖常用子集，遇到怪页面要退化到正则或自定义解析</li>
+</ol>
+<p>我接受这些代价，因为它换来的是：<code>git clone</code> 之后，任何一台装了 Python 3 的机器都能直接跑，不必先跟虚拟环境搏斗。</p>
+<p>项目在 <a href="https://github.com/mcxiaoyang-dev/mxy-litespider" target="_blank" rel="noopener">mxy-litespider</a>，86 个单元测试，仍然只用 <code>unittest</code>。</p>
+  </div>
+
+  <footer class="post-footer">
+    <nav class="post-nav" aria-label="文章翻页">
+      <a class="post-nav-item" href="/posts/fastgithub-only-github/">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">让只有 GitHub 走加速</span>
+      </a>
+      <a class="post-nav-item post-nav-next" href="/posts/hello/">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">给这个博客开个头</span>
+      </a>
+    </nav>
+  </footer>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">© 2026 mcxiaoyang</p>
+      <p class="footer-note">手写 HTML 与 CSS · Python 生成 · 不追踪访客</p>
+      <p class="footer-links">
+        <a href="https://github.com/mcxiaoyang-dev" target="_blank" rel="noopener">GitHub</a>
+        <span aria-hidden="true">/</span>
+        <a href="/feed.xml">RSS</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

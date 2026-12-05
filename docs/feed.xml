@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>mcxiaoyang</title>
+    <link>https://mcxiaoyang-dev.github.io/</link>
+    <description>mcxiaoyang 的个人博客：Python、网络、工具与一点设计。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 05 Dec 2026 10:10:07 +0800</lastBuildDate>
+    <atom:link href="https://mcxiaoyang-dev.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>给这个博客开个头</title>
+      <link>https://mcxiaoyang-dev.github.io/posts/hello/</link>
+      <guid isPermaLink="true">https://mcxiaoyang-dev.github.io/posts/hello/</guid>
+      <pubDate>Sat, 05 Dec 2026 08:00:00 +0800</pubDate>
+      <description>一个慢一点的博客，一些写清楚的技术笔记，和一个自己写的静态生成器。</description>
+    </item>
+    <item>
+      <title>为什么 LiteSpider 坚持零依赖</title>
+      <link>https://mcxiaoyang-dev.github.io/posts/litespider-zero-dependency/</link>
+      <guid isPermaLink="true">https://mcxiaoyang-dev.github.io/posts/litespider-zero-dependency/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 +0800</pubDate>
+      <description>一个爬虫框架可以装一百个依赖，也可以一个都不装。说说我为什么选了后者，以及代价是什么。</description>
+    </item>
+    <item>
+      <title>让只有 GitHub 走加速</title>
+      <link>https://mcxiaoyang-dev.github.io/posts/fastgithub-only-github/</link>
+      <guid isPermaLink="true">https://mcxiaoyang-dev.github.io/posts/fastgithub-only-github/</guid>
+      <pubDate>Wed, 02 Dec 2026 08:00:00 +0800</pubDate>
+      <description>把 FastGithub 改成只接管 GitHub 域名，其余流量一律直连。记录代理层、PAC 和证书三处的改动。</description>
+    </item>
+  </channel>
+</rss>

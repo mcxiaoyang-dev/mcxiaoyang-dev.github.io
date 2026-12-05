@@ -1,0 +1,52 @@
+<section class="about-hero">
+  <div>
+    <p class="kicker">About</p>
+    <h1>你好，我是<br>mcxiaoyang。</h1>
+    <p class="lede">一个喜欢把东西做慢一点、做完整一点的开发者。白天写代码，晚上写字。</p>
+  </div>
+  <aside class="about-card" aria-label="一些近况">
+    <div class="about-id">
+      <img class="about-avatar" src="{{avatar}}" alt="mcxiaoyang 的头像" width="64" height="64">
+      <div>
+        <p class="about-name">mcxiaoyang</p>
+        <p class="about-handle">@{{user_login}}</p>
+      </div>
+    </div>
+    <dl class="about-facts">
+      <div>
+        <dt>在做</dt>
+        <dd>Python 工具、爬虫、网络实验</dd>
+      </div>
+      <div>
+        <dt>在学</dt>
+        <dd>排版、色彩，以及怎么把话说清楚</dd>
+      </div>
+      <div>
+        <dt>仓库</dt>
+        <dd>{{repo_count}} 个公开仓库 · {{star_count}} 颗星</dd>
+      </div>
+      <div>
+        <dt>在听</dt>
+        <dd>Lo-fi、雨声、键盘声</dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="about-body">
+  <div class="prose">
+    <h2>关于这个站点</h2>
+    <p>这里没有评论系统，没有统计脚本，也没有弹窗。页面是手写的 HTML 和 CSS，文章用 Markdown 写，再由一个不依赖任何第三方库的 Python 脚本生成。整站只有几十 KB，打开很快。</p>
+    <p>头像和仓库列表来自 GitHub API，在构建时同步；上线后由一个定时任务每天刷新一次。页面本身不加载任何第三方脚本。</p>
+
+    <h2>关于我</h2>
+    <p>主要写 Python。喜欢标准库，喜欢能跑十年的小工具，也喜欢在细节上较劲——一个字的间距、一条线的粗细、一个按钮的手感。</p>
+    <p>做过的东西都放在 <a href="/projects/">仓库页</a> 和 <a href="https://github.com/mcxiaoyang-dev">GitHub</a> 上：一个零依赖的爬虫框架 <a href="https://github.com/mcxiaoyang-dev/mxy-litespider">LiteSpider</a>、一个用 Python 写的迷你浏览器，还有这个博客本身。</p>
+
+    <h2>联系</h2>
+    <p>不想公开邮箱，但 GitHub 的 issue 和 discussion 都看得到。如果你也在折腾类似的东西，欢迎来聊。</p>
+
+    <h2>订阅</h2>
+    <p>本站提供 <a href="/feed.xml">RSS</a>。没有算法，没有推送，你想起它的时候它就在那里。</p>
+  </div>
+</section>

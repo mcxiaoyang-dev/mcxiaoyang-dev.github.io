@@ -1,0 +1,13 @@
+{
+  "title": "mcxiaoyang",
+  "tagline": "写代码，也写点别的。",
+  "description": "mcxiaoyang 的个人博客：Python、网络、工具与一点设计。",
+  "url": "https://mcxiaoyang-dev.github.io",
+  "author": "mcxiaoyang",
+  "github": "https://github.com/mcxiaoyang-dev",
+  "repo_notes": {
+    "mcxiaoyang-dev.github.io": "这个博客本身：手写 HTML 与 CSS，由 Python 生成静态页面。",
+    "mxy-browser": "用 Python 从零实现的迷你浏览器引擎。",
+    "mxy-litespider": "零依赖、纯标准库的 Python 爬虫框架，带一个可选的 JS 渲染桥。"
+  }
+}
