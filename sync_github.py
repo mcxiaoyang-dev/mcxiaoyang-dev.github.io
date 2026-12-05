@@ -80,28 +80,58 @@ def main() -> None:
 
     avatar_rel = "/assets/avatar.png"
     avatar_url = user.get("avatar_url") or ""
+    avatar_path = None
+    avatar_bytes = b""
     if avatar_url:
         separator = "&" if "?" in avatar_url else "?"
-        image, content_type = fetch(f"{avatar_url}{separator}s=256")
+        avatar_bytes, content_type = fetch(f"{avatar_url}{separator}s=256")
         extension = ".png"
         if "jpeg" in content_type or "jpg" in content_type:
             extension = ".jpg"
         elif "webp" in content_type:
             extension = ".webp"
+        avatar_path = ASSETS / f"avatar{extension}"
+        avatar_rel = f"/assets/{avatar_path.name}"
+
+    user_block = {
+        key: user.get(key)
+        for key in ("login", "name", "bio", "html_url", "public_repos",
+                    "followers", "following", "location", "created_at")
+    }
+
+    previous = {}
+    if DATA_FILE.exists():
+        try:
+            previous = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = {}
+
+    avatar_same = False
+    if avatar_path is not None:
+        try:
+            avatar_same = avatar_path.read_bytes() == avatar_bytes
+        except OSError:
+            avatar_same = False
+
+    unchanged = (
+        previous.get("user") == user_block
+        and previous.get("repos") == cleaned
+        and previous.get("avatar") == avatar_rel
+        and avatar_same
+    )
+    if unchanged:
+        print(f"@{USER} is already up to date (last sync {previous.get('synced_at', '?')})")
+        return
+
+    if avatar_path is not None:
         for old in ASSETS.glob("avatar.*"):
             old.unlink()
-        avatar_path = ASSETS / f"avatar{extension}"
-        avatar_path.write_bytes(image)
-        avatar_rel = f"/assets/{avatar_path.name}"
+        avatar_path.write_bytes(avatar_bytes)
 
     payload = {
         "synced_at": datetime.now(TZ).isoformat(timespec="seconds"),
         "avatar": avatar_rel,
-        "user": {
-            key: user.get(key)
-            for key in ("login", "name", "bio", "html_url", "public_repos",
-                        "followers", "following", "location", "created_at")
-        },
+        "user": user_block,
         "repos": cleaned,
     }
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)

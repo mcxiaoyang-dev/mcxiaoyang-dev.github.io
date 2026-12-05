@@ -708,6 +708,7 @@ def build_feed(posts: list[dict]) -> None:
       <description>{xml_escape(post['summary'])}</description>
     </item>""")
 
+    newest = datetime.combine(posts[0]["date"], dtime(8, 0), TZ)
     feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -715,7 +716,7 @@ def build_feed(posts: list[dict]) -> None:
     <link>{xml_escape(BASE_URL)}/</link>
     <description>{xml_escape(SITE['description'])}</description>
     <language>zh-CN</language>
-    <lastBuildDate>{format_datetime(datetime.now(TZ))}</lastBuildDate>
+    <lastBuildDate>{format_datetime(newest)}</lastBuildDate>
     <atom:link href="{xml_escape(abs_url('/feed.xml'))}" rel="self" type="application/rss+xml"/>
 {chr(10).join(items)}
   </channel>
@@ -725,11 +726,12 @@ def build_feed(posts: list[dict]) -> None:
 
 
 def build_sitemap(posts: list[dict]) -> None:
+    newest = posts[0]["date"]
     entries = [
-        ("/", date.today(), "1.0"),
-        ("/archive/", date.today(), "0.6"),
-        ("/projects/", date.today(), "0.7"),
-        ("/about/", date.today(), "0.5"),
+        ("/", newest, "1.0"),
+        ("/archive/", newest, "0.6"),
+        ("/projects/", newest, "0.7"),
+        ("/about/", newest, "0.5"),
     ]
     entries += [(post["url"], post["date"], "0.8") for post in posts]
     lines = []
