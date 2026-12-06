@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-05T10:15:41+08:00",
+  "synced_at": "2026-12-06T18:36:58+08:00",
   "avatar": "/assets/avatar.png",
   "user": {
     "login": "mcxiaoyang-dev",
@@ -32,7 +32,7 @@
         "static-site",
         "zero-dependencies"
       ],
-      "pushed_at": "2026-12-05T02:15:24Z",
+      "pushed_at": "2026-12-05T10:57:18Z",
       "updated_at": "2026-12-05T02:10:40Z",
       "archived": false,
       "homepage": "https://mcxiaoyang-dev.github.io/",
@@ -47,7 +47,7 @@
       "description": "Zero-dependency, pure-stdlib Python crawling framework with a JS-rendering bridge",
       "fork": false,
       "language": "Python",
-      "stargazers_count": 0,
+      "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 0,
       "topics": [
@@ -60,7 +60,7 @@
         "zero-dependency"
       ],
       "pushed_at": "2026-12-05T01:36:58Z",
-      "updated_at": "2026-12-05T01:37:02Z",
+      "updated_at": "2026-12-05T14:06:59Z",
       "archived": false,
       "homepage": null,
       "default_branch": "main",
@@ -93,12 +93,12 @@
       "description": "",
       "fork": false,
       "language": "Python",
-      "stargazers_count": 0,
+      "stargazers_count": 1,
       "forks_count": 0,
       "open_issues_count": 0,
       "topics": [],
       "pushed_at": "2026-11-08T07:17:26Z",
-      "updated_at": "2026-11-08T07:17:30Z",
+      "updated_at": "2026-12-05T14:06:54Z",
       "archived": false,
       "homepage": null,
       "default_branch": "main",
