@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-14T00:15:50+08:00",
+  "synced_at": "2026-12-15T01:43:52+08:00",
   "avatar": "/assets/avatar.png",
   "user": {
     "login": "mcxiaoyang-dev",
@@ -13,6 +13,32 @@
     "created_at": "2026-09-27T05:53:57Z"
   },
   "repos": [
+    {
+      "id": 1484201381,
+      "name": "mcxiaoyang-dev.github.io",
+      "full_name": "mcxiaoyang-dev/mcxiaoyang-dev.github.io",
+      "html_url": "https://github.com/mcxiaoyang-dev/mcxiaoyang-dev.github.io",
+      "description": "mcxiaoyang 的个人博客：手写 HTML/CSS，Python 生成，头像与仓库经 GitHub API 同步。",
+      "fork": false,
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "open_issues_count": 0,
+      "topics": [
+        "blog",
+        "github-pages",
+        "minimal",
+        "python",
+        "static-site",
+        "zero-dependencies"
+      ],
+      "pushed_at": "2026-12-13T16:15:51Z",
+      "updated_at": "2026-12-05T02:10:40Z",
+      "archived": false,
+      "homepage": "https://mcxiaoyang-dev.github.io/",
+      "default_branch": "main",
+      "license": null
+    },
     {
       "id": 1495015183,
       "name": "cron-explain",
@@ -202,32 +228,6 @@
       "homepage": null,
       "default_branch": "main",
       "license": "MIT"
-    },
-    {
-      "id": 1484201381,
-      "name": "mcxiaoyang-dev.github.io",
-      "full_name": "mcxiaoyang-dev/mcxiaoyang-dev.github.io",
-      "html_url": "https://github.com/mcxiaoyang-dev/mcxiaoyang-dev.github.io",
-      "description": "mcxiaoyang 的个人博客：手写 HTML/CSS，Python 生成，头像与仓库经 GitHub API 同步。",
-      "fork": false,
-      "language": "Python",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "open_issues_count": 0,
-      "topics": [
-        "blog",
-        "github-pages",
-        "minimal",
-        "python",
-        "static-site",
-        "zero-dependencies"
-      ],
-      "pushed_at": "2026-12-12T17:03:39Z",
-      "updated_at": "2026-12-05T02:10:40Z",
-      "archived": false,
-      "homepage": "https://mcxiaoyang-dev.github.io/",
-      "default_branch": "main",
-      "license": null
     },
     {
       "id": 1450099960,
